@@ -16,7 +16,7 @@ datasource db {
 model PendingUser {
   id           String   @id @default(cuid())
   username     String
-  email        String   @unique
+  email        String   
   phone        String
   password     String
 
@@ -32,17 +32,34 @@ model PendingUser {
 
 model User {
   id           String   @id @default(cuid())
-  username     String
+
+  username     String?
+
   email        String   @unique
-  phone        String
-  password     String
+
+  phone        String?
+
+  password     String?
+
+  image        String?
+
+  provider     String?
+  providerId   String?
+
   role         Role     @default(USER)
 
   isVerified   Boolean  @default(false)
 
+  sessions     Session[]
+
+  passwordResetToken PasswordResetToken[]
+
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  @@index([email])
 }
+
 
 enum Role {
   USER
@@ -50,3 +67,28 @@ enum Role {
 }
 
 
+model Session {
+  id            String   @id @default(cuid())
+
+  userId        String
+  refreshToken  String
+
+  expiresAt     DateTime
+
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id         String   @id @default(cuid())
+
+  userId     String
+  token      String   @unique
+
+  expiresAt  DateTime
+
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,5 +1,5 @@
-export const loginController = async (req :Request) =>{
-    
-    console.log("Received login request");
+import { loginController } from "@/src/controllers/auth/login.controller";
 
+export async function POST(req: Request) {
+  return loginController(req);
 }

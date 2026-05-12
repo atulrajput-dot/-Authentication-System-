@@ -273,11 +273,11 @@ export type PendingUserOrderByWithRelationInput = {
 
 export type PendingUserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  email?: string
   AND?: Prisma.PendingUserWhereInput | Prisma.PendingUserWhereInput[]
   OR?: Prisma.PendingUserWhereInput[]
   NOT?: Prisma.PendingUserWhereInput | Prisma.PendingUserWhereInput[]
   username?: Prisma.StringFilter<"PendingUser"> | string
+  email?: Prisma.StringFilter<"PendingUser"> | string
   phone?: Prisma.StringFilter<"PendingUser"> | string
   password?: Prisma.StringFilter<"PendingUser"> | string
   otp?: Prisma.StringFilter<"PendingUser"> | string
@@ -285,7 +285,7 @@ export type PendingUserWhereUniqueInput = Prisma.AtLeast<{
   expiresAt?: Prisma.DateTimeFilter<"PendingUser"> | Date | string
   status?: Prisma.StringFilter<"PendingUser"> | string
   createdAt?: Prisma.DateTimeFilter<"PendingUser"> | Date | string
-}, "id" | "email">
+}, "id">
 
 export type PendingUserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
